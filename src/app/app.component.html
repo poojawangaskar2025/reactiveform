@@ -1,0 +1,166 @@
+<div class="container">
+  <div class="row">
+    <div class="col-8 mt-4">
+      <form [formGroup]="signUpForm"
+        (ngSubmit)="onSignUp()"
+        >
+  <div class="form-group">
+    <label for ="userName">username*</label>
+    <input 
+    formControlName="userName"
+    type="text" id="userName" class="form-control">
+    <strong
+    *ngIf="userName.touched && userName.invalid"
+    class="text-danger">username is required field!!!</strong>
+    
+
+
+    <strong class="text-danger" *ngIf="f['userName'].dirty && f['userName'].hasError('pattern')">
+      Invalid pattern (number and Spec char not allowd)
+    </strong>
+  <strong class="text-danger" *ngIf="f['userName'].dirty && f['userName'].hasError('minlength') ">
+    <!--Minlength of the username should be 5-->
+    minlength of the username shoud be 
+    {{f['userName'].errors?.['minlength'].requiredlength}} and
+    Actual length is {{f['userName'].errors?.['minlength'].actualLength}}
+  </strong>
+
+ <strong class="text-danger" *ngIf="f['userName'].dirty && f['userName'].hasError('maxlength')">
+  Maxlength of the username shoud be
+  {{f['userName'].errors?.['maxlength'].requiredLength}} 
+  and the actual length 
+  {{f['userName'].errors?.['maxlength'].actualLength}}
+ </strong>
+
+
+
+
+<strong class="text-danger" *ngIf="f['userName'].dirty && f['userName'].hasError('noSpaceBar')">
+  {{f['userName'].errors?.['noSpaceBar']}}</strong>
+
+    </div>
+
+    
+  
+  
+  <div class="form-group">
+    <label for ="email">Email*</label>
+      <input
+      formControlName="email"
+      type="text" id="email" class="form-control">
+
+
+<strong class="text-danger"
+*ngIf="f['email'].touched && f['email'].hasError('required')">
+Email is required field
+</strong>
+
+<strong class="text-danger"
+*ngIf="f['email'].dirty && f['email'].hasError('pattern')">
+please enter valid email Id({{"johan@gmail.com"}})
+</strong>
+
+    </div>
+
+<div class="form-group">
+  <label for="empId">Emp Id</label>
+  <input type="text" 
+  placeholder="E123"
+  formControlName="empId"
+  class="form-control"
+   id="empid">
+
+   <strong class="text-danger" *ngIf="f['empId'].touched && f['empId'].hasError('required')">
+    EmpId is required field.
+
+   </strong>
+</div>
+
+<h4>Gender</h4>
+<div class="form-group">
+  <label  class="mr-2" [for]="gender" *ngFor="let gender of gendersArr">
+    <input type="radio" [value]="gender" formControlName= "gender"[id]="gender">{{gender}}
+
+  </label>
+  </div>
+  <h4>Skills</h4>
+  <div formArrayName="skills">
+    <div class="row" *ngFor="let skill of skillsArr.controls; let i = index">
+      <div class="col-10 ">
+     <div class="form-group">
+
+    <input 
+    type="text" 
+    class="form-control"
+    [formControlName]="i">
+  </div>
+</div>
+<div class="col-2" *ngIf="i > 0">
+  <button
+  (click)="removeSkill(i)"
+  class="btn btn-sm btn-outline-danger" type="button">Remove</button>
+</div>
+    </div>
+    <div class="row">
+      <div class="col-12 mb-4">
+        <button 
+        *ngIf="skillsArr.length<5;else skillLimitExid"
+        [disabled]="skillsArr.invalid"
+        (click)="addskill()"
+        
+        
+        class="btn btn-outline-info btn-sm" type="button">Add skill</button>
+        <ng-template #skillLimitExid>
+          <p class="alert alert-warning">you can add 5 skills only</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-4" formGroupName="currentAddress">
+      <h5>current Address</h5>
+      <div class="form-group">
+        <label for="curr-country">Country </label>
+        <select 
+        formControlName="country"
+        id="curr-country" class="form-control">
+        <option *ngFor="let country of countryArr" [value]="country.country">
+          {{country.country}}</option>
+        </select>
+
+        <div class="form-group">
+          <label for ="curr-state">State</label>
+          <input type="text" id="curr-state" formControlName="state" class="form-control">
+        </div>
+      
+           <div class="form-group">
+          <label for ="curr-city">City</label>
+          <input type="text" id="curr-city" formControlName="city" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label for ="curr-zipcode">Zipcode</label>
+          <input type="text"id="curr-zipcode" formControlName="curr-zipcode" class="form-control">
+        </div>
+
+      
+      </div>
+    </div>
+    <div class="col-md-6">
+      <h5>permenent Address</h5>
+
+    </div>
+  </div>
+  
+
+    <button class="btn btn-primary">Sign Up</button>
+</form>
+    </div>
+<div class="col-md-4">
+  {{signUpForm.value| json}}
+</div>
+
+
+  </div>
+</div>
